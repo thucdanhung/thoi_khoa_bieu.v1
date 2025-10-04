@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chỉnh bảng - Thời khóa biểu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- thêm header với tên bảng + mã + copy -->
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div>
+        <h2 id="boardTitle">Bảng: —</h2>
+        <div class="muted" id="boardMeta">Mã: —</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button class="btn secondary" id="btn-back">Quay lại</button>
+        <button class="btn" id="btn-share">Hiện mã / Copy</button>
+      </div>
+    </div>
+
+    <!-- WELCOME -->
+    <div id="welcome">
+      <h1>Bạn có muốn lập thời khóa biểu cho tuần tới?</h1>
+      <div style="margin-top:14px">
+        <button class="btn" id="btn-start">Lập bảng</button>
+        <button class="btn secondary" id="btn-exit">Thoát</button>
+      </div>
+      <p class="muted" style="margin-top:12px">Chọn Lập bảng để bắt đầu hoặc Thoát để dừng.</p>
+      <div id="goodbye-msg" style="display:none;margin-top:14px;font-weight:600;color:#2b2b2b">Cảm ơn đã sử dụng tool.</div>
+    </div>
+
+    <!-- TIMETABLE PAGE -->
+    <div id="timetable-page">
+      <div class="page-title">
+        <h2>Thời khóa biểu tuần</h2>
+        <div><button class="btn secondary" id="btn-clear">Xóa hết</button></div>
+      </div>
+
+      <div class="board-wrap">
+        <table class="timetable" id="timetable">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Thứ 2</th>
+              <th>Thứ 3</th>
+              <th>Thứ 4</th>
+              <th>Thứ 5</th>
+              <th>Thứ 6</th>
+              <th>Thứ 7</th>
+              <th>Chủ nhật</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-buoi="sang">
+              <td class="left-col">Sáng</td>
+              <td data-day="2"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="3"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="4"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="5"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="6"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="7"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="cn"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+            </tr>
+            <tr data-buoi="chieu">
+              <td class="left-col">Chiều</td>
+              <td data-day="2"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="3"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="4"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="5"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="6"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="7"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+              <td data-day="cn"><div class="cell-inner"><div class="cell-default">Trống</div><div class="change-line">Thay đổi</div></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- FORM PAGE -->
+    <div id="form-page">
+      <div class="form-card">
+        <h3 id="form-title">Thêm / Sửa hoạt động</h3>
+        <div class="note" id="cell-info">(Ô: )</div>
+
+        <label>Thời gian bắt đầu</label>
+        <div class="time-row">
+          <select id="start-hour"></select>
+          <select id="start-minute"></select>
+        </div>
+
+        <label>Thời gian kết thúc</label>
+        <div class="time-row">
+          <select id="end-hour"></select>
+          <select id="end-minute"></select>
+        </div>
+
+        <label>Nội dung hoạt động</label>
+        <input type="text" id="activity-text" placeholder="Ví dụ: Toán - ôn tập chương 2" />
+
+        <p class="muted">Lưu ý: Buổi sáng: 06:45 → 11:45. Buổi chiều: 12:30 → 17:30.</p>
+
+        <div class="form-actions">
+          <button class="btn secondary" id="btn-cancel">Hủy</button>
+          <button class="btn secondary" id="btn-delete" style="display:none;background:#fff;border-color:#ef4444;color:#ef4444">Xóa</button>
+          <button class="btn" id="btn-complete">Hoàn thành</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="timetable.js"></script>
+</body>
+</html>

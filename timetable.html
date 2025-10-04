@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thời Khóa Biểu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="timetable-page">
+    <header>
+      <h2 id="board-name"></h2>
+      <button onclick="backToDashboard()">← Quay lại</button>
+      <button onclick="shareBoard()">Chia sẻ</button>
+      <button onclick="importBoard()">Nhập mã</button>
+    </header>
+
+    <table id="timetable">
+      <thead>
+        <tr>
+          <th>Tiết / Ngày</th>
+          <th>Thứ 2</th>
+          <th>Thứ 3</th>
+          <th>Thứ 4</th>
+          <th>Thứ 5</th>
+          <th>Thứ 6</th>
+          <th>Thứ 7</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Các ô sẽ được tạo tự động -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
